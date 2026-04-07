@@ -14,9 +14,7 @@
 ## Pipeline
 
 HF model → compress_hf_model.py → encode.py → artifacts (.pt + .json)
-                                           ↓
-                                      decode.py → reconstructed weights
-
+                                       
 ## Run
 
 `python compress_hf_model.py \
