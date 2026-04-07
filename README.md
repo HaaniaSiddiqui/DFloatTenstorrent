@@ -1,11 +1,29 @@
-## Dfloat on Tenstorrent
+# DFloat on Tenstorrent
 
-`encode.py` : compresses the model weights using Dfloat style
+## Files
 
-`decode.py`: follows simple huffman decoding
+- encode.py  
+  Compresses BF16 tensors using DFloat-style per-tensor encoding
 
-`compress_hf_model.py`: loads the models and compresses its weights
+- decode.py  
+  Simple CPU decoder for validation (not optimized, not TT runtime)
 
-Run: 
-``` python compress_hf_model.py   --model TinyLlama/TinyLlama-1.1B-Chat-v1.0   --output-prefix compressed/test ```
+- compress_hf_model.py  
+  Loads Hugging Face model and compresses its weights
 
+## Pipeline
+
+HF model → compress_hf_model.py → encode.py → artifacts (.pt + .json)
+                                           ↓
+                                      decode.py → reconstructed weights
+
+## Run
+
+python compress_hf_model.py \
+  --model TinyLlama/TinyLlama-1.1B-Chat-v1.0 \
+  --output-prefix compressed/test
+
+## Outputs
+
+- compressed/test.pt
+- compressed/test.json
